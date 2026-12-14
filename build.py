@@ -97,6 +97,17 @@ def org_jsonld(lang):
     }
 
 
+def verify_tags():
+    """Meta di verifica per Google Search Console e Bing Webmaster Tools (codici in src/site.json > verification)."""
+    v = SITE.get("verification", {})
+    out = ""
+    if v.get("google"):
+        out += f'\n<meta name="google-site-verification" content="{html.escape(v["google"])}">'
+    if v.get("bing"):
+        out += f'\n<meta name="msvalidate.01" content="{html.escape(v["bing"])}">'
+    return out
+
+
 def label_tables(body):
     """Aggiunge data-l (intestazione di colonna) alle celle delle tabelle .stack, per la vista mobile."""
     def one(t):
@@ -187,7 +198,7 @@ def page_html(lang, key, meta, body, pages_meta):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
-{alts}
+{alts}{verify_tags()}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rolla">
 <meta property="og:title" content="{html.escape(title)}">

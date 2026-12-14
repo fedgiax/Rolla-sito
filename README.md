@@ -48,3 +48,9 @@ Nei testi:
 1. `python3 build.py`
 2. Caricare il contenuto di `dist/` (compreso il file nascosto `.htaccess`) nella cartella principale del sito, al posto di WordPress.
 3. Prima di sostituire WordPress, fare un backup completo del sito attuale e del database.
+
+## Google Search Console e Bing
+
+- Consigliato: proprietà "Dominio" in Search Console verificata con record TXT nel DNS di rolla.it (vale per tutto il dominio e non dipende dal sito).
+- In alternativa: incollare il codice del meta tag in `src/site.json` > `verification` > `google` (e `bing` per Bing Webmaster Tools), poi `python3 build.py`.
+- Dopo la messa online: inviare `https://www.rolla.it/sitemap.xml` in Search Console e in Bing Webmaster Tools.
