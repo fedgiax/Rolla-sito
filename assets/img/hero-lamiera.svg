@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 540" role="img" aria-labelledby="t">
+<title id="t">Da lamiera piana a componente piegato e verniciato</title>
+<rect x="150" y="0" width="450" height="540" fill="#ff4a1c"/>
+<g fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1">
+<path d="M150 470H600M150 410H600M150 350H600M150 290H600M150 230H600M150 170H600M150 110H600M150 50H600"/>
+</g>
+<path d="M70 50H190V90H230V170H190V210H70V170H30V90H70Z" fill="#ffffff" stroke="#141210" stroke-width="3" stroke-linejoin="miter"/>
+<path d="M70 90H190M70 170H190M70 90V170M190 90V170" stroke="#141210" stroke-width="2" stroke-dasharray="7 6"/>
+<g fill="#141210"><circle cx="90" cy="70" r="5"/><circle cx="170" cy="70" r="5"/><circle cx="90" cy="190" r="5"/><circle cx="170" cy="190" r="5"/><circle cx="50" cy="130" r="5"/><circle cx="210" cy="130" r="5"/></g>
+<g stroke="#141210" stroke-width="5"><path d="M95 115H165M95 130H165M95 145H165"/></g>
+<path d="M150 228C175 270 205 285 238 290" fill="none" stroke="#141210" stroke-width="3"/>
+<path d="M228 278L244 291L226 300" fill="none" stroke="#141210" stroke-width="3"/>
+<polygon points="380,160 553.2,260 432,330 258.8,230" fill="#ffffff"/>
+<polygon points="258.8,230 432,330 432,500 258.8,400" fill="#efe9e4"/>
+<polygon points="553.2,260 553.2,430 432,500 432,330" fill="#141210"/>
+<g stroke="#141210" stroke-width="7"><path d="M293.4 290L397.3 350M293.4 305L397.3 365M293.4 320L397.3 380M293.4 335L397.3 395"/></g>
+<g fill="#141210"><ellipse cx="380" cy="215" rx="22" ry="12.7"/><ellipse cx="455" cy="258" rx="10" ry="5.8"/></g>
+<g stroke="#ff4a1c" stroke-width="5"><path d="M470 330L535 292.5M470 350L535 312.5"/></g>
+<path d="M258.8 230L380 160L553.2 260" fill="none" stroke="#141210" stroke-width="3"/>
+<g fill="none" stroke="#ffffff" stroke-width="2"><path d="M566 270V440M560 270H572M560 440H572"/><path d="M245 410L418 510M240 400L250 420M413 500L423 520"/></g>
+</svg>

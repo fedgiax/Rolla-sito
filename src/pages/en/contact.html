@@ -1,0 +1,46 @@
+---
+title: Contact and request a quote | Rolla, Treviso, Italy
+description: Send your drawing, annual volumes and finishing requirements: our technical office will reply. Via Piemonte 1/A, Paese (Treviso), Italy. +39 0422 4573.
+---
+<section class="page-head">
+  <div class="wrap">
+    <div>
+      <h1>Talk to our technical office</h1>
+      <p class="lead mb0">Tell us about the component, the volumes and the problem to solve. We will reply with an initial technical assessment.</p>
+    </div>
+    <div class="aside"><p class="mb0">For a quick assessment: 2D or 3D drawing, material and thickness, finish and colour, annual quantities and batch sizes.</p></div>
+  </div>
+</section>
+
+<section class="band band-soft">
+  <div class="wrap split">
+    <form class="quote card" data-endpoint="{{asset:php/invia.php}}" data-subject="Quote request from website" data-ok="Thank you, we have received your request. We will get back to you shortly." data-err="Sending failed. Please write to info@rolla.it." data-mail="Your email program is opening. Please attach the drawing to the email.">
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px">
+      <div class="f2">
+        <label>Full name<input name="name" autocomplete="name" required></label>
+        <label>Company<input name="company" autocomplete="organization" required></label>
+      </div>
+      <div class="f2">
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+      </div>
+      <div class="f2">
+        <label>Role<select name="role"><option>Purchasing</option><option>Engineering / R&amp;D</option><option>Production</option><option>Management</option><option>Other</option></select></label>
+        <label>Estimated annual quantity<input name="quantity" inputmode="numeric"></label>
+      </div>
+      <label>Describe the component and the problem to solve<textarea name="message" required></textarea></label>
+      <label>Drawing (PDF, DXF, STEP)<input type="file" name="drawing" accept=".pdf,.dxf,.dwg,.step,.stp,.zip"></label>
+      <label class="check"><input type="checkbox" name="privacy" required><span>I have read the <a href="{{link:privacy}}">privacy notice</a> and consent to the processing of my data to answer this request.</span></label>
+      <div><button class="btn btn-accent" type="submit">Send request</button></div>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </form>
+    <div>
+      <h2>Rolla Srl</h2>
+      <address style="font-style:normal;line-height:1.9">Via Piemonte 1/A<br>31038 Padernello di Paese (TV), Italy<br>
+      Tel. <a href="tel:+3904224573">+39 0422 4573</a><br>
+      Email <a href="mailto:info@rolla.it">info@rolla.it</a><br>
+      VAT IT03608890269</address>
+      <p><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Rolla+Srl+Via+Piemonte+1A+Padernello+di+Paese">Open in Google Maps</a></p>
+    </div>
+  </div>
+</section>

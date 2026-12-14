@@ -1,0 +1,46 @@
+---
+title: Contatti e richiesta di offerta | Rolla, Paese (Treviso)
+description: Invia disegno, quantità annue e requisiti di finitura: risponde l'ufficio tecnico di Rolla. Via Piemonte 1/A, Padernello di Paese (TV). Tel. +39 0422 4573.
+---
+<section class="page-head">
+  <div class="wrap">
+    <div>
+      <h1>Parla con il nostro ufficio tecnico</h1>
+      <p class="lead mb0">Raccontaci il componente, i volumi e il problema da risolvere. Ti rispondiamo con una prima valutazione tecnica.</p>
+    </div>
+    <div class="aside"><p class="mb0">Per una valutazione rapida: disegno 2D o 3D, materiale e spessore, finitura e colore, quantità annue e lotti.</p></div>
+  </div>
+</section>
+
+<section class="band band-soft">
+  <div class="wrap split">
+    <form class="quote card" data-endpoint="{{asset:php/invia.php}}" data-subject="Richiesta offerta dal sito" data-ok="Grazie, abbiamo ricevuto la richiesta. Ti ricontattiamo a breve." data-err="Invio non riuscito. Scrivici a info@rolla.it." data-mail="Si sta aprendo il tuo programma di posta. Allega il disegno all'e-mail.">
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px">
+      <div class="f2">
+        <label>Nome e cognome<input name="nome" autocomplete="name" required></label>
+        <label>Azienda<input name="azienda" autocomplete="organization" required></label>
+      </div>
+      <div class="f2">
+        <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+        <label>Telefono<input type="tel" name="telefono" autocomplete="tel"></label>
+      </div>
+      <div class="f2">
+        <label>Ruolo<select name="ruolo"><option>Acquisti</option><option>Ufficio tecnico / R&amp;D</option><option>Produzione</option><option>Direzione</option><option>Altro</option></select></label>
+        <label>Quantità annue stimate<input name="quantita" inputmode="numeric"></label>
+      </div>
+      <label>Descrizione del componente e del problema da risolvere<textarea name="messaggio" required></textarea></label>
+      <label>Disegno (PDF, DXF, STEP)<input type="file" name="disegno" accept=".pdf,.dxf,.dwg,.step,.stp,.zip"></label>
+      <label class="check"><input type="checkbox" name="privacy" required><span>Ho letto l'<a href="{{link:privacy}}">informativa privacy</a> e acconsento al trattamento dei dati per rispondere alla richiesta.</span></label>
+      <div><button class="btn btn-accent" type="submit">Invia la richiesta</button></div>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </form>
+    <div>
+      <h2>Rolla Srl</h2>
+      <address style="font-style:normal;line-height:1.9">Via Piemonte 1/A<br>31038 Padernello di Paese (TV), Italia<br>
+      Tel. <a href="tel:+3904224573">+39 0422 4573</a><br>
+      E-mail <a href="mailto:info@rolla.it">info@rolla.it</a><br>
+      P.IVA 03608890269</address>
+      <p><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Rolla+Srl+Via+Piemonte+1A+Padernello+di+Paese">Apri in Google Maps</a></p>
+    </div>
+  </div>
+</section>

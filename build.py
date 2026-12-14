@@ -1,0 +1,343 @@
+#!/usr/bin/env python3
+"""Generatore statico del sito Rolla. Nessuna dipendenza esterna.
+
+Uso:
+  python3 build.py            -> dist/  (versione di produzione, link puliti /it/pagina/)
+  python3 build.py --preview  -> preview/ (link relativi a .../index.html, apribile anche da file)
+
+Contenuti: src/pages/<lingua>/<chiave>.html
+  Ogni file inizia con un blocco front matter tra righe '---':
+    title:        <title> e og:title (max ~60 caratteri)
+    description:  meta description (max ~155 caratteri)
+    schema:       opzionale, 'Service' per le pagine servizio
+    service_name: opzionale, nome del servizio per i dati strutturati
+  Nel corpo:
+    {{link:chiave}}   -> URL della pagina 'chiave' nella stessa lingua
+    {{asset:percorso}} -> URL di un file in assets/
+    {{cta}}           -> blocco contatto standard
+    <details class="faq"><summary>Domanda</summary><div>Risposta</div></details>
+       -> viene anche trasformato in dati strutturati FAQPage
+Configurazione: src/site.json (dati aziendali, slug, menu, testi interfaccia, redirect).
+"""
+import json, re, shutil, sys, html
+from pathlib import Path
+from datetime import date
+
+ROOT = Path(__file__).resolve().parent
+SRC = ROOT / "src"
+PREVIEW = "--preview" in sys.argv
+OUT = ROOT / ("preview" if PREVIEW else "dist")
+SITE = json.loads((SRC / "site.json").read_text(encoding="utf-8"))
+BASE = SITE["base_url"].rstrip("/")
+LANGS = SITE["langs"]
+C = SITE["company"]
+TODAY = date.today().isoformat()
+
+
+def path_of(key, lang):
+    slug = SITE["slugs"][key][lang]
+    return f"/{lang}/" + (slug + "/" if slug else "")
+
+
+def rel(from_path, to_path):
+    """Link relativo tra due percorsi di directory ('/it/a/' -> '/en/b/')."""
+    if not PREVIEW:
+        return to_path
+    depth = from_path.strip("/").count("/") + 1 if from_path.strip("/") else 0
+    target = to_path.lstrip("/")
+    if to_path.endswith("/") or to_path == "":
+        target += "index.html"
+    return "../" * depth + target
+
+
+def parse(file):
+    raw = file.read_text(encoding="utf-8")
+    m = re.match(r"---\n(.*?)\n---\n(.*)", raw, re.S)
+    meta = {}
+    for line in m.group(1).splitlines():
+        if ":" in line:
+            k, v = line.split(":", 1)
+            meta[k.strip()] = v.strip()
+    return meta, m.group(2)
+
+
+def strip_tags(s):
+    s = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", s, flags=re.S)
+    s = re.sub(r"<[^>]+>", " ", s)
+    return re.sub(r"\s+", " ", html.unescape(s)).strip()
+
+
+def faqs(body):
+    out = []
+    for q, a in re.findall(r'<details class="faq"><summary>(.*?)</summary><div>(.*?)</div></details>', body, re.S):
+        out.append({"@type": "Question", "name": strip_tags(q),
+                    "acceptedAnswer": {"@type": "Answer", "text": strip_tags(a)}})
+    return out
+
+
+LOGO_SVG = ('<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="currentColor"/>'
+            '<path d="M8 30V10h13a7 7 0 0 1 0 14h-6l9 6" fill="none" stroke="var(--logo-ink)" stroke-width="4.5" stroke-linejoin="bevel"/></svg>')
+
+
+def org_jsonld(lang):
+    return {
+        "@type": ["Organization", "LocalBusiness"],
+        "@id": BASE + "/#org",
+        "name": C["name"], "legalName": C["legal_name"], "url": BASE + "/",
+        "logo": BASE + "/assets/img/logo-rolla.svg",
+        "foundingDate": C["founded"], "vatID": C["vat"],
+        "email": C["email"], "telephone": C["phone"],
+        "address": {"@type": "PostalAddress", "streetAddress": C["street"], "postalCode": C["postal_code"],
+                    "addressLocality": C["locality"], "addressRegion": C["region_code"], "addressCountry": C["country"]},
+        "areaServed": ["IT", "DE", "AT", "CH", "FR", "EU"],
+        "description": SITE["ui"][lang]["footer_claim"],
+        "knowsAbout": ["sheet metal fabrication", "laser cutting", "punching", "deep drawing", "press brake bending",
+                       "TIG and MIG welding", "epoxy powder coating", "die and tool making",
+                       "design for manufacturing", "assembly of sheet metal components"],
+    }
+
+
+def label_tables(body):
+    """Aggiunge data-l (intestazione di colonna) alle celle delle tabelle .stack, per la vista mobile."""
+    def one(t):
+        heads = [strip_tags(h) for h in re.findall(r"<th>(.*?)</th>", t.group(0))]
+        def row(r):
+            i = iter(heads)
+            return re.sub(r"<td>", lambda m: f'<td data-l="{html.escape(next(i, ""))}">', r.group(0))
+        return re.sub(r"<tr>(?:(?!</tr>).)*?<td>.*?</tr>", row, t.group(0), flags=re.S)
+    return re.sub(r'<table class="stack">.*?</table>', one, body, flags=re.S)
+
+
+def page_html(lang, key, meta, body, pages_meta):
+    ui = SITE["ui"][lang]
+    here = path_of(key, lang)
+    L = lambda k: rel(here, path_of(k, lang))
+    A = lambda p: rel(here, "/assets/" + p)
+
+    def cta_block():
+        t = {"it": ("Hai un componente da industrializzare o un fornitore da sostituire?",
+                    "Inviaci disegno, quantità annue e requisiti di finitura. Ti risponde il nostro ufficio tecnico, non un call center."),
+             "en": ("Have a component to industrialise or a supplier to replace?",
+                    "Send us the drawing, annual quantities and finishing requirements. Our technical office will reply, not a call centre."),
+             "de": ("Sie haben ein Bauteil zu industrialisieren oder einen Lieferanten zu ersetzen?",
+                    "Senden Sie uns Zeichnung, Jahresmenge und Anforderungen an die Oberfläche. Es antwortet unser technisches Büro.")}[lang]
+        return (f'<section class="band band-ink cta"><div class="wrap cta-grid"><div><h2>{t[0]}</h2><p>{t[1]}</p></div>'
+                f'<div class="cta-actions"><a class="btn btn-accent" href="{L("contact")}">{ui["cta"]}</a>'
+                f'<a class="btn btn-ghost" href="tel:{C["phone_href"]}">{C["phone"]}</a></div></div></section>')
+
+    body = body.replace("{{cta}}", cta_block())
+    body = label_tables(body)
+    body = re.sub(r"\{\{link:([a-z]+)\}\}", lambda m: L(m.group(1)), body)
+    body = re.sub(r"\{\{asset:([^}]+)\}\}", lambda m: A(m.group(1)), body)
+
+    title = meta["title"]
+    desc = meta["description"]
+    url = BASE + here
+
+    # hreflang
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{path_of(key, l)}">' for l in LANGS)
+    alts += f'<link rel="alternate" hreflang="x-default" href="{BASE}{path_of(key, SITE["default_lang"])}">'
+
+    # JSON-LD
+    crumbs = [{"name": ui["nav"]["home"], "path": path_of("home", lang)}]
+    if "/" in SITE["slugs"][key][lang]:
+        crumbs.append({"name": ui["nav"]["sectors"], "path": path_of("sectors", lang)})
+    if key != "home":
+        crumbs.append({"name": ui["nav"].get(key, title), "path": here})
+    graph = [org_jsonld(lang),
+             {"@type": "WebSite", "@id": BASE + "/#website", "url": BASE + "/", "name": "Rolla",
+              "publisher": {"@id": BASE + "/#org"}, "inLanguage": LANGS},
+             {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc,
+              "inLanguage": lang, "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": BASE + "/#org"},
+              "dateModified": TODAY,
+              "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+                  {"@type": "ListItem", "position": i + 1, "name": c["name"], "item": BASE + c["path"]}
+                  for i, c in enumerate(crumbs)]}}]
+    if meta.get("schema") == "Service":
+        graph.append({"@type": "Service", "name": meta.get("service_name", title), "description": desc,
+                      "provider": {"@id": BASE + "/#org"}, "areaServed": "EU", "url": url,
+                      "serviceType": meta.get("service_name", title)})
+    fq = faqs(body)
+    if fq:
+        graph.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": fq})
+    jsonld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
+
+    # navigation
+    nav_items = "".join(
+        f'<li><a href="{L(k)}"{" aria-current=page" if k == key or (k == "sectors" and key in ("automation", "food", "electrical")) else ""}>{ui["nav"][k]}</a></li>'
+        for k in SITE["nav"])
+    langs = "".join(
+        f'<li><a href="{rel(here, path_of(key, l))}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{l.upper()}</a></li>'
+        for l in LANGS)
+
+    def col(keys):
+        return "".join(f'<li><a href="{L(k)}">{ui["nav"][k]}</a></li>' for k in keys)
+
+    crumb_html = ""
+    if key != "home":
+        crumb_html = '<nav class="crumbs wrap" aria-label="breadcrumb"><ol>' + "".join(
+            f'<li><a href="{rel(here, c["path"])}">{c["name"]}</a></li>' if c["path"] != here else f'<li aria-current="page">{c["name"]}</li>'
+            for c in crumbs) + "</ol></nav>"
+
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{url}">
+{alts}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rolla">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="{ui['locale']}">
+<meta property="og:image" content="{BASE}/assets/img/og-rolla.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ff4a1c">
+<link rel="icon" href="{A('img/favicon.svg')}" type="image/svg+xml">
+<link rel="preload" href="{A('fonts/sofia-sans-condensed-latin-800-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{A('fonts/instrument-sans-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{A('css/style.css')}">
+<script type="application/ld+json">{jsonld}</script>
+</head>
+<body class="page-{key}">
+<a class="skip" href="#main">{ui['skip']}</a>
+<header class="site-header">
+  <div class="wrap head-row">
+    <a class="logo" href="{L('home')}" aria-label="Rolla, home">{LOGO_SVG}<span>ROLLA</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">{ui['menu']}</button>
+    <nav id="menu" class="menu" aria-label="Menu">
+      <ul class="nav">{nav_items}</ul>
+      <ul class="langs" aria-label="{ui['lang_label']}">{langs}</ul>
+      <a class="btn btn-accent btn-sm" href="{L('contact')}">{ui['cta']}</a>
+    </nav>
+  </div>
+</header>
+{crumb_html}
+<main id="main">
+{body}
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="{L('home')}">{LOGO_SVG}<span>ROLLA</span></a>
+      <p>{ui['footer_claim']}</p>
+    </div>
+    <div><h2>{ui['footer_offer']}</h2><ul>{col(['turnkey','engineering','coating','capabilities','guide'])}</ul></div>
+    <div><h2>{ui['footer_sectors']}</h2><ul>{col(['automation','food','electrical','sectors'])}</ul></div>
+    <div><h2>{ui['footer_contact']}</h2>
+      <address>{C['name']}<br>{C['street']}<br>{C['postal_code']} {C['locality']} ({C['region_code']}), Italia<br>
+      <a href="tel:{C['phone_href']}">{C['phone']}</a><br><a href="mailto:{C['email']}">{C['email']}</a></address>
+    </div>
+  </div>
+  <div class="wrap foot-legal"><span>© {date.today().year} {C['legal_name']} · {ui['vat_label']} {C['vat']} · {ui['rights']}</span>
+  <span><a href="{L('privacy')}">{ui['nav']['privacy']}</a> · <a href="{L('company')}">{ui['nav']['company']}</a> · <a href="{L('contact')}">{ui['nav']['contact']}</a></span></div>
+</footer>
+<script src="{A('js/main.js')}" defer></script>
+</body>
+</html>
+"""
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    shutil.copytree(ROOT / "assets", OUT / "assets")
+
+    pages = {}
+    for lang in LANGS:
+        for f in sorted((SRC / "pages" / lang).glob("*.html")):
+            meta, body = parse(f)
+            pages[(lang, f.stem)] = (meta, body)
+
+    missing = [(l, k) for l in LANGS for k in SITE["slugs"] if (l, k) not in pages]
+    if missing:
+        print("ATTENZIONE, pagine mancanti:", missing)
+
+    llms_full = {l: [] for l in LANGS}
+    for (lang, key), (meta, body) in pages.items():
+        out = OUT / path_of(key, lang).strip("/") / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(page_html(lang, key, meta, body, pages), encoding="utf-8")
+        text = strip_tags(re.sub(r"\{\{[^}]+\}\}", "", body))
+        llms_full[lang].append(f"## {meta['title']}\nURL: {BASE}{path_of(key, lang)}\n\n{text}\n")
+
+    # root: language choice -> Italian by default
+    (OUT / "index.html").write_text(f"""<!DOCTYPE html><html lang="it"><head><meta charset="utf-8">
+<title>Rolla Srl</title><meta name="robots" content="noindex">
+<link rel="canonical" href="{BASE}/it/">
+{''.join(f'<link rel="alternate" hreflang="{l}" href="{BASE}/{l}/">' for l in LANGS)}<link rel="alternate" hreflang="x-default" href="{BASE}/it/">
+<meta http-equiv="refresh" content="0; url={'it/index.html' if PREVIEW else '/it/'}">
+<script>var l=(navigator.language||'it').slice(0,2);var t={{en:'en',de:'de'}}[l]||'it';location.replace({'t+"/index.html"' if PREVIEW else '"/"+t+"/"'});</script>
+</head><body><a href="{'it/index.html' if PREVIEW else '/it/'}">Rolla Srl</a></body></html>""", encoding="utf-8")
+
+    # 404
+    (OUT / "404.html").write_text(page_html("it", "home", {"title": "Pagina non trovata | Rolla", "description": "Pagina non trovata."},
+        f'<section class="band"><div class="wrap narrow"><h1>Pagina non trovata</h1><p>Page not found · Seite nicht gefunden.</p>'
+        f'<p><a class="btn btn-accent" href="/it/">Rolla</a></p></div></section>', pages).replace('<link rel="canonical"', '<meta name="robots" content="noindex"><link rel="x-canonical"'), encoding="utf-8")
+
+    # sitemap with hreflang
+    urls = []
+    for key in SITE["slugs"]:
+        for lang in LANGS:
+            if (lang, key) not in pages:
+                continue
+            alt = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{path_of(key, l)}"/>' for l in LANGS)
+            urls.append(f"<url><loc>{BASE}{path_of(key, lang)}</loc><lastmod>{TODAY}</lastmod>{alt}</url>")
+    (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+                                     + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
+
+    # robots: open to search engines and AI assistants
+    bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+            "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot", "*"]
+    (OUT / "robots.txt").write_text("".join(f"User-agent: {b}\n" for b in bots) + "Allow: /\nDisallow: /404.html\n\n"
+                                    f"Sitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+
+    # llms.txt
+    lt = [f"# Rolla Srl",
+          "",
+          "> Rolla Srl (Paese, Treviso, Italy; founded 1974) is a turnkey supplier of powder-coated sheet metal components "
+          "for OEM manufacturers: industrialisation and co-design, laser cutting and punching, deep drawing and stamping with "
+          "in-house dies, CNC bending, welding, in-house epoxy powder coating, assembly and logistics, in one managed flow "
+          "with one technical contact. Second production site in Romania. Languages: Italian, English, German.",
+          "",
+          f"Contact: {C['email']} · {C['phone']} · {C['street']}, {C['postal_code']} {C['locality']} ({C['region_code']}), Italy · VAT {C['vat']}",
+          ""]
+    titles = {"it": "Italiano", "en": "English", "de": "Deutsch"}
+    for lang in ["en", "it", "de"]:
+        lt.append(f"## {titles[lang]}")
+        for key in SITE["slugs"]:
+            if (lang, key) in pages and key != "privacy":
+                m = pages[(lang, key)][0]
+                lt.append(f"- [{m['title']}]({BASE}{path_of(key, lang)}): {m['description']}")
+        lt.append("")
+    lt.append("## Optional")
+    lt.append(f"- [Full text, all pages]({BASE}/llms-full.txt)")
+    (OUT / "llms.txt").write_text("\n".join(lt) + "\n", encoding="utf-8")
+    (OUT / "llms-full.txt").write_text("# Rolla Srl, full site text\n\n" + "\n".join(
+        "\n".join(llms_full[l]) for l in ["en", "it", "de"]), encoding="utf-8")
+
+    # redirects from the old WordPress URLs (Netlify/Cloudflare _redirects and Apache .htaccess)
+    red = []
+    for old, tgt in SITE["redirects"].items():
+        if ":" in tgt:
+            l, k = tgt.split(":")
+        else:
+            l, k = old.strip("/").split("/")[0], tgt
+        new = path_of(k, l)
+        if new != old:
+            red.append((old, new))
+    (OUT / "_redirects").write_text("/  /it/  302\n" + "".join(f"{o}  {n}  301\n" for o, n in red), encoding="utf-8")
+    (OUT / ".htaccess").write_text("ErrorDocument 404 /404.html\nRewriteEngine On\nRewriteRule ^$ /it/ [R=302,L]\n"
+                                   + "".join(f"Redirect 301 {o} {BASE}{n}\n" for o, n in red), encoding="utf-8")
+
+    n = len(pages)
+    print(f"OK: {n} pagine in {OUT.relative_to(ROOT)}/ ({'anteprima' if PREVIEW else 'produzione'})")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,46 @@
+---
+title: Kontakt und Anfrage | Rolla, Treviso, Italien
+description: Senden Sie Zeichnung, Jahresmenge und Oberflächenanforderungen: Es antwortet das technische Büro von Rolla. Via Piemonte 1/A, Padernello di Paese (TV), Italien.
+---
+<section class="page-head">
+  <div class="wrap">
+    <div>
+      <h1>Sprechen Sie mit unserem technischen Büro</h1>
+      <p class="lead mb0">Beschreiben Sie uns Bauteil, Stückzahlen und die Aufgabe, die gelöst werden soll. Sie erhalten eine erste technische Einschätzung.</p>
+    </div>
+    <div class="aside"><p class="mb0">Für eine schnelle Einschätzung: 2D- oder 3D-Zeichnung, Werkstoff und Dicke, Oberfläche und Farbe, Jahresmenge und Losgrößen.</p></div>
+  </div>
+</section>
+
+<section class="band band-soft">
+  <div class="wrap split">
+    <form class="quote card" data-endpoint="{{asset:php/invia.php}}" data-subject="Anfrage über die Website" data-ok="Vielen Dank, wir haben Ihre Anfrage erhalten und melden uns in Kürze." data-err="Senden fehlgeschlagen. Bitte schreiben Sie an info@rolla.it." data-mail="Ihr E-Mail-Programm wird geöffnet. Bitte hängen Sie die Zeichnung an.">
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-5000px">
+      <div class="f2">
+        <label>Vor- und Nachname<input name="name" autocomplete="name" required></label>
+        <label>Unternehmen<input name="unternehmen" autocomplete="organization" required></label>
+      </div>
+      <div class="f2">
+        <label>E-Mail<input type="email" name="email" autocomplete="email" required></label>
+        <label>Telefon<input type="tel" name="telefon" autocomplete="tel"></label>
+      </div>
+      <div class="f2">
+        <label>Funktion<select name="funktion"><option>Einkauf</option><option>Konstruktion / Entwicklung</option><option>Produktion</option><option>Geschäftsführung</option><option>Sonstiges</option></select></label>
+        <label>Geschätzte Jahresmenge<input name="menge" inputmode="numeric"></label>
+      </div>
+      <label>Beschreibung des Bauteils und der Aufgabe<textarea name="nachricht" required></textarea></label>
+      <label>Zeichnung (PDF, DXF, STEP)<input type="file" name="zeichnung" accept=".pdf,.dxf,.dwg,.step,.stp,.zip"></label>
+      <label class="check"><input type="checkbox" name="privacy" required><span>Ich habe die <a href="{{link:privacy}}">Datenschutzerklärung</a> gelesen und willige in die Verarbeitung meiner Daten zur Beantwortung der Anfrage ein.</span></label>
+      <div><button class="btn btn-accent" type="submit">Anfrage senden</button></div>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+    </form>
+    <div>
+      <h2>Rolla Srl</h2>
+      <address style="font-style:normal;line-height:1.9">Via Piemonte 1/A<br>31038 Padernello di Paese (TV), Italien<br>
+      Tel. <a href="tel:+3904224573">+39 0422 4573</a><br>
+      E-Mail <a href="mailto:info@rolla.it">info@rolla.it</a><br>
+      USt-IdNr. IT03608890269</address>
+      <p><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Rolla+Srl+Via+Piemonte+1A+Padernello+di+Paese">In Google Maps öffnen</a></p>
+    </div>
+  </div>
+</section>
