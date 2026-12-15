@@ -36,7 +36,7 @@
   "ui": {
     "it": {
       "lang_name": "Italiano", "locale": "it_IT",
-      "nav": {"home": "Home", "turnkey": "Chiavi in mano", "engineering": "Industrializzazione", "coating": "Verniciatura", "capabilities": "Tecnologie", "sectors": "Settori", "automation": "Macchine automatiche", "food": "Macchine alimentari e Horeca", "electrical": "Elettrotecnica e quadri", "guide": "Come scegliere un fornitore", "company": "Azienda", "contact": "Contatti", "privacy": "Privacy"},
+      "nav": {"home": "Home", "turnkey": "Chiavi in mano", "engineering": "Industrializzazione", "coating": "Verniciatura", "capabilities": "Tecnologie", "sectors": "Settori", "automation": "Macchine automatiche", "food": "Macchine alimentari e Horeca", "electrical": "Elettrotecnica e quadri", "guide": "Come scegliere un fornitore", "company": "Azienda", "contact": "Contatti", "privacy": "Privacy e cookie"},
       "cta": "Invia un disegno",
       "menu": "Menu",
       "skip": "Vai al contenuto",
@@ -51,7 +51,7 @@
     },
     "en": {
       "lang_name": "English", "locale": "en_GB",
-      "nav": {"home": "Home", "turnkey": "Turnkey supply", "engineering": "Industrialisation", "coating": "Powder coating", "capabilities": "Capabilities", "sectors": "Industries", "automation": "Automatic machinery", "food": "Food equipment and Horeca", "electrical": "Electrical enclosures", "guide": "Choosing a supplier", "company": "Company", "contact": "Contact", "privacy": "Privacy"},
+      "nav": {"home": "Home", "turnkey": "Turnkey supply", "engineering": "Industrialisation", "coating": "Powder coating", "capabilities": "Capabilities", "sectors": "Industries", "automation": "Automatic machinery", "food": "Food equipment and Horeca", "electrical": "Electrical enclosures", "guide": "Choosing a supplier", "company": "Company", "contact": "Contact", "privacy": "Privacy and cookies"},
       "cta": "Send a drawing",
       "menu": "Menu",
       "skip": "Skip to content",
@@ -66,7 +66,7 @@
     },
     "de": {
       "lang_name": "Deutsch", "locale": "de_DE",
-      "nav": {"home": "Start", "turnkey": "Komplettfertigung", "engineering": "Industrialisierung", "coating": "Pulverbeschichtung", "capabilities": "Technologien", "sectors": "Branchen", "automation": "Maschinenbau und Automation", "food": "Lebensmittelmaschinen und Horeca", "electrical": "Elektrotechnik und Gehäuse", "guide": "Blechlieferanten auswählen", "company": "Unternehmen", "contact": "Kontakt", "privacy": "Datenschutz"},
+      "nav": {"home": "Start", "turnkey": "Komplettfertigung", "engineering": "Industrialisierung", "coating": "Pulverbeschichtung", "capabilities": "Technologien", "sectors": "Branchen", "automation": "Maschinenbau und Automation", "food": "Lebensmittelmaschinen und Horeca", "electrical": "Elektrotechnik und Gehäuse", "guide": "Blechlieferanten auswählen", "company": "Unternehmen", "contact": "Kontakt", "privacy": "Datenschutz und Cookies"},
       "cta": "Zeichnung senden",
       "menu": "Menü",
       "skip": "Zum Inhalt",
