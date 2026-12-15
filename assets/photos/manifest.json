@@ -1,0 +1,232 @@
+{
+ "combinata-laser": {
+  "w": 5616,
+  "h": 3744,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "CombinataLaser.jpg"
+ },
+ "combinata-laser-2": {
+  "w": 5616,
+  "h": 3744,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "CombinataLaser2.jpg"
+ },
+ "combinata-laser-3": {
+  "w": 5616,
+  "h": 3744,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "CombinataLaser3.jpg"
+ },
+ "componenti-inox": {
+  "w": 5616,
+  "h": 3744,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "Compo1.jpg"
+ },
+ "componenti-stampati": {
+  "w": 5015,
+  "h": 3744,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "Compo3.jpg"
+ },
+ "componenti-piegati": {
+  "w": 5616,
+  "h": 3744,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "Compo4.jpg"
+ },
+ "telai-verniciati": {
+  "w": 5176,
+  "h": 3591,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "Compo6.jpg"
+ },
+ "componenti-arredo": {
+  "w": 5242,
+  "h": 3354,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "Compo7.jpg"
+ },
+ "involucri-verniciati": {
+  "w": 5229,
+  "h": 3576,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "Compo8.jpg"
+ },
+ "pannelli-inox": {
+  "w": 4919,
+  "h": 3407,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "Compo10.jpg"
+ },
+ "componenti-quadri": {
+  "w": 5616,
+  "h": 3744,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "Compo11.jpg"
+ },
+ "sede-rolla": {
+  "w": 4032,
+  "h": 3024,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "IMG_7805.jpeg"
+ },
+ "piegatrice": {
+  "w": 5616,
+  "h": 3744,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "Piegatrice.jpg"
+ },
+ "piegatrice-laser": {
+  "w": 5616,
+  "h": 3744,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "PiegatriceLaser.jpg"
+ },
+ "piegatrice-laser-2": {
+  "w": 5616,
+  "h": 3744,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "PiegatriceLaser_2.jpg"
+ },
+ "pretrattamento": {
+  "w": 5616,
+  "h": 3744,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "Vasche1.jpg"
+ },
+ "pretrattamento-2": {
+  "w": 5616,
+  "h": 3744,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "Vasche2.jpg"
+ },
+ "verniciatura-cabina": {
+  "w": 5616,
+  "h": 3744,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "Verniciatura1.jpg"
+ },
+ "verniciatura-pezzi-neri": {
+  "w": 5254,
+  "h": 3502,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "Verniciatura2.jpg"
+ },
+ "verniciatura-linea": {
+  "w": 5616,
+  "h": 3744,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "Verniciatura4.jpg"
+ },
+ "verniciatura-carico": {
+  "w": 5616,
+  "h": 3744,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "Verniciatura5.jpg"
+ },
+ "verniciatura-manuale": {
+  "w": 5616,
+  "h": 3744,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "Verniciatura6.jpg"
+ },
+ "verniciatura-operatore": {
+  "w": 5616,
+  "h": 3744,
+  "widths": [
+   640,
+   1100,
+   1800
+  ],
+  "source": "Verniciatura8.jpg"
+ }
+}

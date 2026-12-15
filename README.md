@@ -36,8 +36,6 @@ Nei testi:
 
 ## Da completare prima della pubblicazione
 
-- Foto reali di stabilimento e componenti (oggi ci sono illustrazioni SVG).
-- Logo ufficiale in SVG (oggi c'è un marchio provvisorio).
 - Modulo contatti: invia a `assets/php/invia.php`, che inoltra la richiesta a info@rolla.it con il disegno allegato. Verificare con l'hosting che PHP `mail()` sia attivo e che il mittente sito@rolla.it sia autorizzato.
 - Informativa privacy completa.
 - PDF del company profile in `assets/docs/`.
@@ -54,3 +52,9 @@ Nei testi:
 - Consigliato: proprietà "Dominio" in Search Console verificata con record TXT nel DNS di rolla.it (vale per tutto il dominio e non dipende dal sito).
 - In alternativa: incollare il codice del meta tag in `src/site.json` > `verification` > `google` (e `bing` per Bing Webmaster Tools), poi `python3 build.py`.
 - Dopo la messa online: inviare `https://www.rolla.it/sitemap.xml` in Search Console e in Bing Webmaster Tools.
+
+## Foto
+
+- Nelle pagine: `{{photo:nome|classe}}` (classi: hero, wide, half, third, quarter). Il testo alternativo nelle tre lingue è in `src/photos.json`.
+- Nuova foto: aggiungerla in `tools/foto.py` (FOTO), lanciare `python3 tools/foto.py <cartella-originali>` (crea WebP 640/1100/1800 px in `assets/photos/`), aggiungere l'alt in `src/photos.json`.
+- Gli originali ad alta risoluzione non stanno nel repository.

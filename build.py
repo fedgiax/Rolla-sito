@@ -32,6 +32,12 @@ BASE = SITE["base_url"].rstrip("/")
 LANGS = SITE["langs"]
 C = SITE["company"]
 TODAY = date.today().isoformat()
+PHOTOS = json.loads((SRC / "photos.json").read_text(encoding="utf-8"))
+_mf = ROOT / "assets" / "photos" / "manifest.json"
+MANIFEST = json.loads(_mf.read_text(encoding="utf-8")) if _mf.exists() else {}
+SIZES = {"hero": "(max-width:860px) 100vw, 50vw", "wide": "(max-width:1240px) 100vw, 1240px",
+         "half": "(max-width:860px) 100vw, 600px", "third": "(max-width:860px) 100vw, 400px",
+         "quarter": "(max-width:600px) 100vw, (max-width:1000px) 50vw, 300px"}
 
 
 def path_of(key, lang):
@@ -106,6 +112,19 @@ def verify_tags():
     return out
 
 
+def photo(name, cls, lang, A):
+    """{{photo:nome|classe}} -> <img> responsive WebP. Classi: hero, wide, half, third, quarter."""
+    m = MANIFEST[name]
+    alt = html.escape(PHOTOS[name][lang])
+    ws = m["widths"]
+    srcset = ", ".join(f'{A(f"photos/{name}-{w}.webp")} {w}w' for w in ws)
+    mid = ws[1] if len(ws) > 1 else ws[0]
+    h = round(m["h"] * mid / m["w"])
+    load = 'fetchpriority="high"' if cls == "hero" else 'loading="lazy"'
+    return (f'<img class="photo ph-{cls}" src="{A(f"photos/{name}-{mid}.webp")}" srcset="{srcset}" '
+            f'sizes="{SIZES.get(cls, SIZES["half"])}" width="{mid}" height="{h}" alt="{alt}" {load} decoding="async">')
+
+
 def label_tables(body):
     """Aggiunge data-l (intestazione di colonna) alle celle delle tabelle .stack, per la vista mobile."""
     def one(t):
@@ -138,6 +157,7 @@ def page_html(lang, key, meta, body, pages_meta):
     body = label_tables(body)
     body = re.sub(r"\{\{link:([a-z]+)\}\}", lambda m: L(m.group(1)), body)
     body = re.sub(r"\{\{asset:([^}]+)\}\}", lambda m: A(m.group(1)), body)
+    body = re.sub(r"\{\{photo:([a-z0-9-]+)(?:\|([a-z]+))?\}\}", lambda m: photo(m.group(1), m.group(2) or "half", lang, A), body)
 
     title = meta["title"]
     desc = meta["description"]
