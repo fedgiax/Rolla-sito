@@ -75,16 +75,14 @@ def faqs(body):
     return out
 
 
-LOGO_SVG = ('<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="currentColor"/>'
-            '<path d="M8 30V10h13a7 7 0 0 1 0 14h-6l9 6" fill="none" stroke="var(--logo-ink)" stroke-width="4.5" stroke-linejoin="bevel"/></svg>')
 
 
 def org_jsonld(lang):
     return {
         "@type": ["Organization", "LocalBusiness"],
         "@id": BASE + "/#org",
-        "name": C["name"], "legalName": C["legal_name"], "url": BASE + "/",
-        "logo": BASE + "/assets/img/logo-rolla.svg",
+        "name": C["name"], "alternateName": "Rolla Metal Technologies", "legalName": C["legal_name"], "url": BASE + "/",
+        "logo": BASE + "/assets/img/logo-rolla.png",
         "foundingDate": C["founded"], "vatID": C["vat"],
         "email": C["email"], "telephone": C["phone"],
         "address": {"@type": "PostalAddress", "streetAddress": C["street"], "postalCode": C["postal_code"],
@@ -207,7 +205,7 @@ def page_html(lang, key, meta, body, pages_meta):
 <meta property="og:locale" content="{ui['locale']}">
 <meta property="og:image" content="{BASE}/assets/img/og-rolla.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ff4a1c">
+<meta name="theme-color" content="#f4711f">
 <link rel="icon" href="{A('img/favicon.svg')}" type="image/svg+xml">
 <link rel="preload" href="{A('fonts/sofia-sans-condensed-latin-800-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{A('fonts/instrument-sans-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
@@ -218,7 +216,7 @@ def page_html(lang, key, meta, body, pages_meta):
 <a class="skip" href="#main">{ui['skip']}</a>
 <header class="site-header">
   <div class="wrap head-row">
-    <a class="logo" href="{L('home')}" aria-label="Rolla, home">{LOGO_SVG}<span>ROLLA</span></a>
+    <a class="logo" href="{L('home')}"><img class="pos" src="{A('img/logo-rolla.svg')}" alt="Rolla Metal Technologies" width="135" height="68"><img class="neg" src="{A('img/logo-rolla-negativo.svg')}" alt="Rolla Metal Technologies" width="135" height="68"></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="menu">{ui['menu']}</button>
     <nav id="menu" class="menu" aria-label="Menu">
       <ul class="nav">{nav_items}</ul>
@@ -234,7 +232,7 @@ def page_html(lang, key, meta, body, pages_meta):
 <footer class="site-footer">
   <div class="wrap foot-grid">
     <div class="foot-brand">
-      <a class="logo" href="{L('home')}">{LOGO_SVG}<span>ROLLA</span></a>
+      <a class="logo" href="{L('home')}"><img src="{A('img/logo-rolla-negativo.svg')}" alt="Rolla Metal Technologies" width="135" height="68" loading="lazy"></a>
       <p>{ui['footer_claim']}</p>
     </div>
     <div><h2>{ui['footer_offer']}</h2><ul>{col(['turnkey','engineering','coating','capabilities','guide'])}</ul></div>
