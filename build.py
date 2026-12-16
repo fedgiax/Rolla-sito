@@ -15,6 +15,7 @@ Contenuti: src/pages/<lingua>/<chiave>.html
     {{link:chiave}}   -> URL della pagina 'chiave' nella stessa lingua
     {{asset:percorso}} -> URL di un file in assets/
     {{cta}}           -> blocco contatto standard
+    {{profile}}       -> pulsante di download del company profile (PDF in site.json > company_profile)
     <details class="faq"><summary>Domanda</summary><div>Risposta</div></details>
        -> viene anche trasformato in dati strutturati FAQPage
 Configurazione: src/site.json (dati aziendali, slug, menu, testi interfaccia, redirect).
@@ -115,6 +116,16 @@ def gtm_head():
             f"window.ROLLA_GTM='{GTM}';</script>")
 
 
+def profile_btn(ui, cls):
+    """Link di download del company profile, con formato e peso del file."""
+    f = SITE.get("company_profile")
+    if not f:
+        return ""
+    mb = (ROOT / "assets" / f).stat().st_size / 1e6
+    return (f'<a class="btn {cls} btn-dl" href="{{{{asset:{f}}}}}" download '
+            f'data-track="company_profile">{ui["profile_btn"]} <small>({ui["profile_note"]}, {mb:.0f} MB)</small></a>')
+
+
 def consent_banner(ui, privacy_href):
     """Banner con consensi separati: statistiche (GA4) e marketing (LinkedIn, Meta). Logica in assets/js/main.js."""
     if not GTM:
@@ -186,12 +197,14 @@ def page_html(lang, key, meta, body, pages_meta):
                 f'<a class="btn btn-ghost" href="tel:{C["phone_href"]}">{C["phone"]}</a></div></div></section>')
 
     body = body.replace("{{cta}}", cta_block())
+    body = body.replace("{{profile}}", profile_btn(ui, "btn-accent"))
     body = body.replace("{{cookies}}", (SRC / "partials" / f"cookies-{'on' if GTM else 'off'}-{lang}.html").read_text(encoding="utf-8"))
     if GTM:
         body = re.sub(r"<span data-nocookie>.*?</span>", "", body)
     body = label_tables(body)
     body = re.sub(r"\{\{link:([a-z]+)\}\}", lambda m: L(m.group(1)), body)
     body = re.sub(r"\{\{asset:([^}]+)\}\}", lambda m: A(m.group(1)), body)
+    foot_profile = re.sub(r"\{\{asset:([^}]+)\}\}", lambda m: A(m.group(1)), profile_btn(ui, "btn-ghost btn-sm foot-dl"))
     body = re.sub(r"\{\{photo:([a-z0-9-]+)(?:\|([a-z]+))?\}\}", lambda m: photo(m.group(1), m.group(2) or "half", lang, A), body)
 
     title = meta["title"]
@@ -289,6 +302,7 @@ def page_html(lang, key, meta, body, pages_meta):
     <div class="foot-brand">
       <a class="logo" href="{L('home')}"><img src="{A('img/logo-rolla-negativo.svg')}" alt="Rolla Metal Technologies" width="135" height="68" loading="lazy"></a>
       <p>{ui['footer_claim']}</p>
+      {foot_profile}
     </div>
     <div><h2>{ui['footer_offer']}</h2><ul>{col(['turnkey','engineering','coating','capabilities','guide'])}</ul></div>
     <div><h2>{ui['footer_sectors']}</h2><ul>{col(['automation','food','electrical','sectors'])}</ul></div>
