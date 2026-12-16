@@ -6,7 +6,11 @@
     "google": "",
     "bing": ""
   },
-  "langs": ["it", "en", "de"],
+  "langs": [
+    "it",
+    "en",
+    "de"
+  ],
   "company": {
     "name": "Rolla Srl",
     "legal_name": "Rolla S.r.l.",
@@ -23,26 +27,103 @@
     "vat": "IT03608890269"
   },
   "slugs": {
-    "home":       {"it": "",                                  "en": "",                                   "de": ""},
-    "turnkey":    {"it": "fornitore-chiavi-in-mano-lamiera",   "en": "turnkey-sheet-metal-supplier",       "de": "blechteile-komplettfertigung"},
-    "engineering":{"it": "industrializzazione-co-design",      "en": "industrialisation-co-design",        "de": "industrialisierung-co-design"},
-    "coating":    {"it": "verniciatura-a-polveri-integrata",   "en": "integrated-powder-coating",          "de": "integrierte-pulverbeschichtung"},
-    "capabilities":{"it": "tecnologie-e-impianti",             "en": "manufacturing-capabilities",         "de": "fertigungstechnologien"},
-    "sectors":    {"it": "settori",                            "en": "industries",                         "de": "branchen"},
-    "automation": {"it": "settori/macchine-automatiche",       "en": "industries/automatic-machinery",     "de": "branchen/maschinenbau-automation"},
-    "food":       {"it": "settori/macchine-alimentari-horeca", "en": "industries/food-equipment-horeca",   "de": "branchen/lebensmittelmaschinen-horeca"},
-    "electrical": {"it": "settori/elettrotecnica-quadri",      "en": "industries/electrical-enclosures",   "de": "branchen/elektrotechnik-gehaeuse"},
-    "guide":      {"it": "come-scegliere-fornitore-lamiera",   "en": "how-to-choose-sheet-metal-supplier", "de": "blechlieferanten-auswaehlen"},
-    "company":    {"it": "azienda",                            "en": "company",                            "de": "unternehmen"},
-    "contact":    {"it": "contatti",                           "en": "contact",                            "de": "kontakt"},
-    "privacy":    {"it": "privacy",                            "en": "privacy",                            "de": "datenschutz"}
+    "home": {
+      "it": "",
+      "en": "",
+      "de": ""
+    },
+    "turnkey": {
+      "it": "fornitore-chiavi-in-mano-lamiera",
+      "en": "turnkey-sheet-metal-supplier",
+      "de": "blechteile-komplettfertigung"
+    },
+    "engineering": {
+      "it": "industrializzazione-co-design",
+      "en": "industrialisation-co-design",
+      "de": "industrialisierung-co-design"
+    },
+    "coating": {
+      "it": "verniciatura-a-polveri-integrata",
+      "en": "integrated-powder-coating",
+      "de": "integrierte-pulverbeschichtung"
+    },
+    "capabilities": {
+      "it": "tecnologie-e-impianti",
+      "en": "manufacturing-capabilities",
+      "de": "fertigungstechnologien"
+    },
+    "sectors": {
+      "it": "settori",
+      "en": "industries",
+      "de": "branchen"
+    },
+    "automation": {
+      "it": "settori/macchine-automatiche",
+      "en": "industries/automatic-machinery",
+      "de": "branchen/maschinenbau-automation"
+    },
+    "food": {
+      "it": "settori/macchine-alimentari-horeca",
+      "en": "industries/food-equipment-horeca",
+      "de": "branchen/lebensmittelmaschinen-horeca"
+    },
+    "electrical": {
+      "it": "settori/elettrotecnica-quadri",
+      "en": "industries/electrical-enclosures",
+      "de": "branchen/elektrotechnik-gehaeuse"
+    },
+    "guide": {
+      "it": "come-scegliere-fornitore-lamiera",
+      "en": "how-to-choose-sheet-metal-supplier",
+      "de": "blechlieferanten-auswaehlen"
+    },
+    "company": {
+      "it": "azienda",
+      "en": "company",
+      "de": "unternehmen"
+    },
+    "contact": {
+      "it": "contatti",
+      "en": "contact",
+      "de": "kontakt"
+    },
+    "privacy": {
+      "it": "privacy",
+      "en": "privacy",
+      "de": "datenschutz"
+    }
   },
-  "nav": ["turnkey", "engineering", "coating", "sectors", "company"],
+  "nav": [
+    "turnkey",
+    "engineering",
+    "coating",
+    "sectors",
+    "company"
+  ],
   "ui": {
     "it": {
-      "cookie_text": "Usiamo cookie statistici di Google Analytics, tramite Google Tag Manager, solo se ci dai il consenso. Ci aiutano a capire quali pagine sono utili e a migliorare il sito.", "cookie_accept": "Accetto", "cookie_reject": "Rifiuto", "cookie_more": "Informativa", "cookie_prefs": "Preferenze cookie",
-      "lang_name": "Italiano", "locale": "it_IT",
-      "nav": {"home": "Home", "turnkey": "Chiavi in mano", "engineering": "Industrializzazione", "coating": "Verniciatura", "capabilities": "Tecnologie", "sectors": "Settori", "automation": "Macchine automatiche", "food": "Macchine alimentari e Horeca", "electrical": "Elettrotecnica e quadri", "guide": "Come scegliere un fornitore", "company": "Azienda", "contact": "Contatti", "privacy": "Privacy e cookie"},
+      "cookie_text": "Usiamo cookie statistici (Google Analytics) e, se lo scegli, cookie di marketing (LinkedIn e Meta) per misurare le visite e mostrare annunci pertinenti. Si attivano solo con il tuo consenso.",
+      "cookie_accept": "Accetta tutti",
+      "cookie_reject": "Rifiuta",
+      "cookie_more": "Informativa",
+      "cookie_prefs": "Preferenze cookie",
+      "lang_name": "Italiano",
+      "locale": "it_IT",
+      "nav": {
+        "home": "Home",
+        "turnkey": "Chiavi in mano",
+        "engineering": "Industrializzazione",
+        "coating": "Verniciatura",
+        "capabilities": "Tecnologie",
+        "sectors": "Settori",
+        "automation": "Macchine automatiche",
+        "food": "Macchine alimentari e Horeca",
+        "electrical": "Elettrotecnica e quadri",
+        "guide": "Come scegliere un fornitore",
+        "company": "Azienda",
+        "contact": "Contatti",
+        "privacy": "Privacy e cookie"
+      },
       "cta": "Invia un disegno",
       "menu": "Menu",
       "skip": "Vai al contenuto",
@@ -53,12 +134,39 @@
       "vat_label": "P.IVA",
       "rights": "Tutti i diritti riservati.",
       "lang_label": "Lingua",
-      "faq": "Domande frequenti"
+      "faq": "Domande frequenti",
+      "cookie_custom": "Personalizza",
+      "cookie_save": "Salva le scelte",
+      "cookie_tech": "Tecnici",
+      "cookie_tech_d": "Sempre attivi: ricordano la tua scelta.",
+      "cookie_stat": "Statistiche",
+      "cookie_stat_d": "Google Analytics: pagine visitate e provenienza delle visite, in forma aggregata.",
+      "cookie_mkt": "Marketing",
+      "cookie_mkt_d": "LinkedIn Insight Tag e Meta Pixel: misurano i risultati delle campagne e permettono annunci mirati su LinkedIn, Facebook e Instagram."
     },
     "en": {
-      "cookie_text": "We use Google Analytics statistics cookies, through Google Tag Manager, only with your consent. They help us understand which pages are useful and improve the website.", "cookie_accept": "Accept", "cookie_reject": "Reject", "cookie_more": "Privacy notice", "cookie_prefs": "Cookie preferences",
-      "lang_name": "English", "locale": "en_GB",
-      "nav": {"home": "Home", "turnkey": "Turnkey supply", "engineering": "Industrialisation", "coating": "Powder coating", "capabilities": "Capabilities", "sectors": "Industries", "automation": "Automatic machinery", "food": "Food equipment and Horeca", "electrical": "Electrical enclosures", "guide": "Choosing a supplier", "company": "Company", "contact": "Contact", "privacy": "Privacy and cookies"},
+      "cookie_text": "We use statistics cookies (Google Analytics) and, if you choose so, marketing cookies (LinkedIn and Meta) to measure visits and show relevant ads. They are activated only with your consent.",
+      "cookie_accept": "Accept all",
+      "cookie_reject": "Reject",
+      "cookie_more": "Privacy notice",
+      "cookie_prefs": "Cookie preferences",
+      "lang_name": "English",
+      "locale": "en_GB",
+      "nav": {
+        "home": "Home",
+        "turnkey": "Turnkey supply",
+        "engineering": "Industrialisation",
+        "coating": "Powder coating",
+        "capabilities": "Capabilities",
+        "sectors": "Industries",
+        "automation": "Automatic machinery",
+        "food": "Food equipment and Horeca",
+        "electrical": "Electrical enclosures",
+        "guide": "Choosing a supplier",
+        "company": "Company",
+        "contact": "Contact",
+        "privacy": "Privacy and cookies"
+      },
       "cta": "Send a drawing",
       "menu": "Menu",
       "skip": "Skip to content",
@@ -69,12 +177,39 @@
       "vat_label": "VAT",
       "rights": "All rights reserved.",
       "lang_label": "Language",
-      "faq": "Frequently asked questions"
+      "faq": "Frequently asked questions",
+      "cookie_custom": "Customise",
+      "cookie_save": "Save choices",
+      "cookie_tech": "Technical",
+      "cookie_tech_d": "Always on: they remember your choice.",
+      "cookie_stat": "Statistics",
+      "cookie_stat_d": "Google Analytics: visited pages and traffic sources, in aggregate form.",
+      "cookie_mkt": "Marketing",
+      "cookie_mkt_d": "LinkedIn Insight Tag and Meta Pixel: measure campaign results and allow targeted ads on LinkedIn, Facebook and Instagram."
     },
     "de": {
-      "cookie_text": "Wir verwenden Statistik-Cookies von Google Analytics über den Google Tag Manager nur mit Ihrer Einwilligung. Sie helfen uns zu verstehen, welche Seiten nützlich sind, und die Website zu verbessern.", "cookie_accept": "Akzeptieren", "cookie_reject": "Ablehnen", "cookie_more": "Datenschutz", "cookie_prefs": "Cookie-Einstellungen",
-      "lang_name": "Deutsch", "locale": "de_DE",
-      "nav": {"home": "Start", "turnkey": "Komplettfertigung", "engineering": "Industrialisierung", "coating": "Pulverbeschichtung", "capabilities": "Technologien", "sectors": "Branchen", "automation": "Maschinenbau und Automation", "food": "Lebensmittelmaschinen und Horeca", "electrical": "Elektrotechnik und Gehäuse", "guide": "Blechlieferanten auswählen", "company": "Unternehmen", "contact": "Kontakt", "privacy": "Datenschutz und Cookies"},
+      "cookie_text": "Wir verwenden Statistik-Cookies (Google Analytics) und, wenn Sie es wählen, Marketing-Cookies (LinkedIn und Meta), um Besuche zu messen und passende Anzeigen zu zeigen. Sie werden nur mit Ihrer Einwilligung aktiviert.",
+      "cookie_accept": "Alle akzeptieren",
+      "cookie_reject": "Ablehnen",
+      "cookie_more": "Datenschutz",
+      "cookie_prefs": "Cookie-Einstellungen",
+      "lang_name": "Deutsch",
+      "locale": "de_DE",
+      "nav": {
+        "home": "Start",
+        "turnkey": "Komplettfertigung",
+        "engineering": "Industrialisierung",
+        "coating": "Pulverbeschichtung",
+        "capabilities": "Technologien",
+        "sectors": "Branchen",
+        "automation": "Maschinenbau und Automation",
+        "food": "Lebensmittelmaschinen und Horeca",
+        "electrical": "Elektrotechnik und Gehäuse",
+        "guide": "Blechlieferanten auswählen",
+        "company": "Unternehmen",
+        "contact": "Kontakt",
+        "privacy": "Datenschutz und Cookies"
+      },
       "cta": "Zeichnung senden",
       "menu": "Menü",
       "skip": "Zum Inhalt",
@@ -85,11 +220,21 @@
       "vat_label": "USt-IdNr.",
       "rights": "Alle Rechte vorbehalten.",
       "lang_label": "Sprache",
-      "faq": "Häufige Fragen"
+      "faq": "Häufige Fragen",
+      "cookie_custom": "Anpassen",
+      "cookie_save": "Auswahl speichern",
+      "cookie_tech": "Technisch",
+      "cookie_tech_d": "Immer aktiv: speichern Ihre Auswahl.",
+      "cookie_stat": "Statistik",
+      "cookie_stat_d": "Google Analytics: besuchte Seiten und Zugriffsquellen, aggregiert.",
+      "cookie_mkt": "Marketing",
+      "cookie_mkt_d": "LinkedIn Insight Tag und Meta Pixel: messen Kampagnenergebnisse und ermöglichen gezielte Anzeigen auf LinkedIn, Facebook und Instagram."
     }
   },
   "redirects": {
-    "/it/": "home", "/en/": "home", "/de/": "home",
+    "/it/": "home",
+    "/en/": "home",
+    "/de/": "home",
     "/it/azienda/lavorazione-lamiera/": "it:company",
     "/it/azienda/produzione/": "it:capabilities",
     "/it/lavorazioni/": "it:capabilities",

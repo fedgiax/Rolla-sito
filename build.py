@@ -116,12 +116,21 @@ def gtm_head():
 
 
 def consent_banner(ui, privacy_href):
+    """Banner con consensi separati: statistiche (GA4) e marketing (LinkedIn, Meta). Logica in assets/js/main.js."""
     if not GTM:
         return ""
+    def opt(key, name, locked=False):
+        box = ('<input type="checkbox" checked disabled>' if locked
+               else f'<input type="checkbox" data-consent-cat="{key}">')
+        return f'<label class="consent-opt">{box}<span><strong>{ui[name]}</strong> {ui[name + "_d"]}</span></label>'
     return (f'<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="{ui["cookie_prefs"]}" hidden>'
-            f'<div class="wrap consent-row"><p>{ui["cookie_text"]} <a href="{privacy_href}#cookie">{ui["cookie_more"]}</a></p>'
+            f'<div class="wrap"><div class="consent-row"><p>{ui["cookie_text"]} <a href="{privacy_href}#cookie">{ui["cookie_more"]}</a></p>'
             f'<div class="btn-row"><button class="btn btn-ghost btn-sm" data-consent="denied">{ui["cookie_reject"]}</button>'
-            f'<button class="btn btn-accent btn-sm" data-consent="granted">{ui["cookie_accept"]}</button></div></div></div>')
+            f'<button class="btn btn-ghost btn-sm" data-consent="custom" aria-expanded="false" aria-controls="consent-opts">{ui["cookie_custom"]}</button>'
+            f'<button class="btn btn-accent btn-sm" data-consent="granted">{ui["cookie_accept"]}</button></div></div>'
+            f'<div class="consent-opts" id="consent-opts" hidden>{opt("", "cookie_tech", True)}{opt("stat", "cookie_stat")}{opt("mkt", "cookie_mkt")}'
+            f'<div class="btn-row"><button class="btn btn-accent btn-sm" data-consent="save">{ui["cookie_save"]}</button></div></div>'
+            f'</div></div>')
 
 
 def verify_tags():
