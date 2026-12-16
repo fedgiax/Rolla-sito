@@ -101,6 +101,29 @@ def org_jsonld(lang):
     }
 
 
+GTM = SITE.get("gtm", "").strip()
+if GTM and not re.fullmatch(r"GTM-[A-Z0-9]+", GTM):
+    sys.exit(f"ID Google Tag Manager non valido: {GTM}")
+
+
+def gtm_head():
+    """Consent Mode v2: tutto negato di default; GTM si carica solo dopo il consenso (vedi assets/js/main.js)."""
+    if not GTM:
+        return ""
+    return ("\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
+            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});"
+            f"window.ROLLA_GTM='{GTM}';</script>")
+
+
+def consent_banner(ui, privacy_href):
+    if not GTM:
+        return ""
+    return (f'<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="{ui["cookie_prefs"]}" hidden>'
+            f'<div class="wrap consent-row"><p>{ui["cookie_text"]} <a href="{privacy_href}#cookie">{ui["cookie_more"]}</a></p>'
+            f'<div class="btn-row"><button class="btn btn-ghost btn-sm" data-consent="denied">{ui["cookie_reject"]}</button>'
+            f'<button class="btn btn-accent btn-sm" data-consent="granted">{ui["cookie_accept"]}</button></div></div></div>')
+
+
 def verify_tags():
     """Meta di verifica per Google Search Console e Bing Webmaster Tools (codici in src/site.json > verification)."""
     v = SITE.get("verification", {})
@@ -154,6 +177,9 @@ def page_html(lang, key, meta, body, pages_meta):
                 f'<a class="btn btn-ghost" href="tel:{C["phone_href"]}">{C["phone"]}</a></div></div></section>')
 
     body = body.replace("{{cta}}", cta_block())
+    body = body.replace("{{cookies}}", (SRC / "partials" / f"cookies-{'on' if GTM else 'off'}-{lang}.html").read_text(encoding="utf-8"))
+    if GTM:
+        body = re.sub(r"<span data-nocookie>.*?</span>", "", body)
     body = label_tables(body)
     body = re.sub(r"\{\{link:([a-z]+)\}\}", lambda m: L(m.group(1)), body)
     body = re.sub(r"\{\{asset:([^}]+)\}\}", lambda m: A(m.group(1)), body)
@@ -216,7 +242,7 @@ def page_html(lang, key, meta, body, pages_meta):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
-{alts}{verify_tags()}
+{alts}{verify_tags()}{gtm_head()}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rolla">
 <meta property="og:title" content="{html.escape(title)}">
@@ -263,8 +289,9 @@ def page_html(lang, key, meta, body, pages_meta):
     </div>
   </div>
   <div class="wrap foot-legal"><span>© {date.today().year} {C['legal_name']} · {ui['vat_label']} {C['vat']} · {ui['rights']}</span>
-  <span><a href="{L('privacy')}">{ui['nav']['privacy']}</a> · <a href="{L('company')}">{ui['nav']['company']}</a> · <a href="{L('contact')}">{ui['nav']['contact']}</a></span></div>
+  <span><a href="{L('privacy')}">{ui['nav']['privacy']}</a> · {f'<a href="#" data-consent-open>{ui["cookie_prefs"]}</a> · ' if GTM else ''}<a href="{L('company')}">{ui['nav']['company']}</a> · <a href="{L('contact')}">{ui['nav']['contact']}</a></span></div>
 </footer>
+{consent_banner(ui, L('privacy'))}
 <script src="{A('js/main.js')}" defer></script>
 </body>
 </html>

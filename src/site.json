@@ -1,6 +1,11 @@
 {
   "base_url": "https://www.rolla.it",
   "default_lang": "it",
+  "gtm": "",
+  "verification": {
+    "google": "",
+    "bing": ""
+  },
   "langs": ["it", "en", "de"],
   "company": {
     "name": "Rolla Srl",
@@ -35,6 +40,7 @@
   "nav": ["turnkey", "engineering", "coating", "sectors", "company"],
   "ui": {
     "it": {
+      "cookie_text": "Usiamo cookie statistici di Google Analytics, tramite Google Tag Manager, solo se ci dai il consenso. Ci aiutano a capire quali pagine sono utili e a migliorare il sito.", "cookie_accept": "Accetto", "cookie_reject": "Rifiuto", "cookie_more": "Informativa", "cookie_prefs": "Preferenze cookie",
       "lang_name": "Italiano", "locale": "it_IT",
       "nav": {"home": "Home", "turnkey": "Chiavi in mano", "engineering": "Industrializzazione", "coating": "Verniciatura", "capabilities": "Tecnologie", "sectors": "Settori", "automation": "Macchine automatiche", "food": "Macchine alimentari e Horeca", "electrical": "Elettrotecnica e quadri", "guide": "Come scegliere un fornitore", "company": "Azienda", "contact": "Contatti", "privacy": "Privacy e cookie"},
       "cta": "Invia un disegno",
@@ -50,6 +56,7 @@
       "faq": "Domande frequenti"
     },
     "en": {
+      "cookie_text": "We use Google Analytics statistics cookies, through Google Tag Manager, only with your consent. They help us understand which pages are useful and improve the website.", "cookie_accept": "Accept", "cookie_reject": "Reject", "cookie_more": "Privacy notice", "cookie_prefs": "Cookie preferences",
       "lang_name": "English", "locale": "en_GB",
       "nav": {"home": "Home", "turnkey": "Turnkey supply", "engineering": "Industrialisation", "coating": "Powder coating", "capabilities": "Capabilities", "sectors": "Industries", "automation": "Automatic machinery", "food": "Food equipment and Horeca", "electrical": "Electrical enclosures", "guide": "Choosing a supplier", "company": "Company", "contact": "Contact", "privacy": "Privacy and cookies"},
       "cta": "Send a drawing",
@@ -65,6 +72,7 @@
       "faq": "Frequently asked questions"
     },
     "de": {
+      "cookie_text": "Wir verwenden Statistik-Cookies von Google Analytics über den Google Tag Manager nur mit Ihrer Einwilligung. Sie helfen uns zu verstehen, welche Seiten nützlich sind, und die Website zu verbessern.", "cookie_accept": "Akzeptieren", "cookie_reject": "Ablehnen", "cookie_more": "Datenschutz", "cookie_prefs": "Cookie-Einstellungen",
       "lang_name": "Deutsch", "locale": "de_DE",
       "nav": {"home": "Start", "turnkey": "Komplettfertigung", "engineering": "Industrialisierung", "coating": "Pulverbeschichtung", "capabilities": "Technologien", "sectors": "Branchen", "automation": "Maschinenbau und Automation", "food": "Lebensmittelmaschinen und Horeca", "electrical": "Elektrotechnik und Gehäuse", "guide": "Blechlieferanten auswählen", "company": "Unternehmen", "contact": "Kontakt", "privacy": "Datenschutz und Cookies"},
       "cta": "Zeichnung senden",

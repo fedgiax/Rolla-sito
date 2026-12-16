@@ -47,7 +47,7 @@ Nei testi:
 2. Caricare il contenuto di `dist/` (compreso il file nascosto `.htaccess`) nella cartella principale del sito, al posto di WordPress.
 3. Prima di sostituire WordPress, fare un backup completo del sito attuale e del database.
 
-## Google Search Console e Bing
+## Google Search Console, Bing e Google Tag Manager
 
 - Consigliato: proprietà "Dominio" in Search Console verificata con record TXT nel DNS di rolla.it (vale per tutto il dominio e non dipende dal sito).
 - In alternativa: incollare il codice del meta tag in `src/site.json` > `verification` > `google` (e `bing` per Bing Webmaster Tools), poi `python3 build.py`.
@@ -58,3 +58,9 @@ Nei testi:
 - Nelle pagine: `{{photo:nome|classe}}` (classi: hero, wide, half, third, quarter). Il testo alternativo nelle tre lingue è in `src/photos.json`.
 - Nuova foto: aggiungerla in `tools/foto.py` (FOTO), lanciare `python3 tools/foto.py <cartella-originali>` (crea WebP 640/1100/1800 px in `assets/photos/`), aggiungere l'alt in `src/photos.json`.
 - Gli originali ad alta risoluzione non stanno nel repository.
+- Google Tag Manager: inserire l'ID (es. `GTM-ABC1234`) in `src/site.json` > `gtm`, poi `python3 build.py`. Il build aggiunge da solo:
+  - Consent Mode v2 con tutto negato di default;
+  - il banner cookie in tre lingue (Accetto / Rifiuto) e il link "Preferenze cookie" nel footer;
+  - la sezione cookie dell'informativa privacy nella versione con Google Analytics (`src/partials/cookies-on-*.html`).
+  GTM viene caricato **solo dopo il consenso**. Con `gtm` vuoto il sito resta senza cookie e senza banner.
+- In GTM pubblicare solo tag statistici (GA4). Per tag pubblicitari (Google Ads, LinkedIn, Meta) va aggiornata l'informativa e il banner deve offrire scelte separate.

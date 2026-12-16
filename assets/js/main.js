@@ -41,3 +41,34 @@
     });
   }
 }
+
+{
+  // Consenso cookie e Google Tag Manager (attivo solo se in src/site.json "gtm" contiene un ID).
+  // GTM si carica SOLO dopo "Accetto". La scelta resta valida 6 mesi.
+  const id = window.ROLLA_GTM;
+  const box = document.getElementById('consent');
+  if (id && box) {
+    const KEY = 'rolla-consent', MAX = 182 * 24 * 3600 * 1000;
+    let loaded = false;
+    const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && Date.now() - v.t < MAX ? v.c : null; } catch (e) { return null; } };
+    const save = (c) => { try { localStorage.setItem(KEY, JSON.stringify({ c, t: Date.now() })); } catch (e) {} };
+    const load = () => {
+      if (loaded) return; loaded = true;
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+      dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      const s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id);
+      document.head.appendChild(s);
+    };
+    const choice = read();
+    if (choice === 'granted') load(); else if (choice === null) box.hidden = false;
+    box.addEventListener('click', (e) => {
+      const c = e.target.closest('[data-consent]'); if (!c) return;
+      const v = c.dataset.consent; const was = read();
+      save(v); box.hidden = true;
+      if (v === 'granted') load();
+      else if (was === 'granted' || loaded) location.reload();   // revoca: ricarica senza GTM
+    });
+    document.querySelectorAll('[data-consent-open]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); box.hidden = false; }));
+  }
+}
