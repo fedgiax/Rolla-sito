@@ -72,6 +72,11 @@
       "en": "industries/electrical-enclosures",
       "de": "branchen/elektrotechnik-gehaeuse"
     },
+    "lighting": {
+      "it": "settori/illuminazione-arredo",
+      "en": "industries/lighting-furniture",
+      "de": "branchen/leuchten-moebel"
+    },
     "guide": {
       "it": "come-scegliere-fornitore-lamiera",
       "en": "how-to-choose-sheet-metal-supplier",
@@ -119,6 +124,7 @@
         "automation": "Macchine automatiche",
         "food": "Macchine alimentari e Horeca",
         "electrical": "Elettrotecnica e quadri",
+        "lighting": "Illuminazione e arredo",
         "guide": "Come scegliere un fornitore",
         "company": "Azienda",
         "contact": "Contatti",
@@ -164,6 +170,7 @@
         "automation": "Automatic machinery",
         "food": "Food equipment and Horeca",
         "electrical": "Electrical enclosures",
+        "lighting": "Lighting and furniture",
         "guide": "Choosing a supplier",
         "company": "Company",
         "contact": "Contact",
@@ -209,6 +216,7 @@
         "automation": "Maschinenbau und Automation",
         "food": "Lebensmittelmaschinen und Horeca",
         "electrical": "Elektrotechnik und Gehäuse",
+        "lighting": "Leuchten und Möbel",
         "guide": "Blechlieferanten auswählen",
         "company": "Unternehmen",
         "contact": "Kontakt",

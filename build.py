@@ -241,7 +241,7 @@ def page_html(lang, key, meta, body, pages_meta):
 
     # navigation
     nav_items = "".join(
-        f'<li><a href="{L(k)}"{" aria-current=page" if k == key or (k == "sectors" and key in ("automation", "food", "electrical")) else ""}>{ui["nav"][k]}</a></li>'
+        f'<li><a href="{L(k)}"{" aria-current=page" if k == key or (k == "sectors" and key in ("automation", "food", "electrical", "lighting")) else ""}>{ui["nav"][k]}</a></li>'
         for k in SITE["nav"])
     langs = "".join(
         f'<li><a href="{rel(here, path_of(key, l))}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{l.upper()}</a></li>'
@@ -305,7 +305,7 @@ def page_html(lang, key, meta, body, pages_meta):
       {foot_profile}
     </div>
     <div><h2>{ui['footer_offer']}</h2><ul>{col(['turnkey','engineering','coating','capabilities','guide'])}</ul></div>
-    <div><h2>{ui['footer_sectors']}</h2><ul>{col(['automation','food','electrical','sectors'])}</ul></div>
+    <div><h2>{ui['footer_sectors']}</h2><ul>{col(['automation','food','electrical','lighting','sectors'])}</ul></div>
     <div><h2>{ui['footer_contact']}</h2>
       <address>{C['name']}<br>{C['street']}<br>{C['postal_code']} {C['locality']} ({C['region_code']}), Italia<br>
       <a href="tel:{C['phone_href']}">{C['phone']}</a><br><a href="mailto:{C['email']}">{C['email']}</a></address>
