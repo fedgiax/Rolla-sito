@@ -150,7 +150,8 @@
       "cookie_mkt": "Marketing",
       "cookie_mkt_d": "LinkedIn Insight Tag e Meta Pixel: misurano i risultati delle campagne e permettono annunci mirati su LinkedIn, Facebook e Instagram.",
       "profile_btn": "Scarica il company profile",
-      "profile_note": "PDF in italiano"
+      "profile_note": "PDF in italiano",
+      "linkedin": "Seguici su LinkedIn"
     },
     "en": {
       "cookie_text": "We use statistics cookies (Google Analytics) and, if you choose so, marketing cookies (LinkedIn and Meta) to measure visits and show relevant ads. They are activated only with your consent.",
@@ -196,7 +197,8 @@
       "cookie_mkt": "Marketing",
       "cookie_mkt_d": "LinkedIn Insight Tag and Meta Pixel: measure campaign results and allow targeted ads on LinkedIn, Facebook and Instagram.",
       "profile_btn": "Download the company profile",
-      "profile_note": "PDF in Italian"
+      "profile_note": "PDF in Italian",
+      "linkedin": "Follow us on LinkedIn"
     },
     "de": {
       "cookie_text": "Wir verwenden Statistik-Cookies (Google Analytics) und, wenn Sie es wählen, Marketing-Cookies (LinkedIn und Meta), um Besuche zu messen und passende Anzeigen zu zeigen. Sie werden nur mit Ihrer Einwilligung aktiviert.",
@@ -242,7 +244,8 @@
       "cookie_mkt": "Marketing",
       "cookie_mkt_d": "LinkedIn Insight Tag und Meta Pixel: messen Kampagnenergebnisse und ermöglichen gezielte Anzeigen auf LinkedIn, Facebook und Instagram.",
       "profile_btn": "Unternehmensprofil herunterladen",
-      "profile_note": "PDF auf Italienisch"
+      "profile_note": "PDF auf Italienisch",
+      "linkedin": "Folgen Sie uns auf LinkedIn"
     }
   },
   "redirects": {
@@ -269,5 +272,8 @@
     "/it/contatti/": "it:contact",
     "/privacy-policy/": "it:privacy"
   },
-  "company_profile": "docs/rolla-company-profile-2026.pdf"
+  "company_profile": "docs/rolla-company-profile-2026.pdf",
+  "social": {
+    "linkedin": ""
+  }
 }

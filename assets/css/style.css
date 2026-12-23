@@ -252,3 +252,5 @@ textarea{min-height:140px;resize:vertical}
 .spec th,.spec td{text-align:left;padding:7px 0;border-bottom:1px solid var(--line, rgba(0,0,0,.12))}
 .spec td:last-child,.spec th:last-child{text-align:right;font-weight:600;white-space:nowrap}
 .small{font-size:14px;opacity:.8}
+.foot-social{margin:16px 0 0}
+.foot-social a{display:inline-flex;align-items:center;gap:8px}
