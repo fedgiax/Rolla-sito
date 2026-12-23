@@ -247,3 +247,8 @@ textarea{min-height:140px;resize:vertical}
 .btn-dl small{font-weight:400;font-size:.8em;margin-top:2px;opacity:.85}
 .page-head .btn-row{margin-top:20px}
 .foot-dl{margin-top:18px;color:var(--dark-ink)}
+.specs .card{scroll-margin-top:100px}
+.spec{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+.spec th,.spec td{text-align:left;padding:7px 0;border-bottom:1px solid var(--line, rgba(0,0,0,.12))}
+.spec td:last-child,.spec th:last-child{text-align:right;font-weight:600;white-space:nowrap}
+.small{font-size:14px;opacity:.8}
