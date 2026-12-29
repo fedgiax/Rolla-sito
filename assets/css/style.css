@@ -24,7 +24,7 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:92px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+body{margin:0;background:radial-gradient(ellipse 70% 45% at 55% 0%,rgba(190,200,215,.22),transparent 70%) fixed,url(../img/metallo-spazzolato.webp) var(--page);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
 img,svg{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--accent-text)}
@@ -43,7 +43,7 @@ strong{font-weight:600}
 .skip:focus{left:8px}
 
 /* header */
-.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--page) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--page) 82%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .head-row{display:flex;align-items:center;gap:20px;min-height:76px}
 .logo{display:block;line-height:0}
 .logo img{height:56px;width:auto}
@@ -84,7 +84,7 @@ strong{font-weight:600}
 
 /* bands */
 .band{padding:clamp(48px,7vw,96px) 0}
-.band-soft{background:var(--soft)}
+.band-soft{background:rgba(0,0,0,.32)}
 .band-ink{background:var(--dark);color:var(--dark-ink)}
 .band-ink a:not(.btn){color:var(--dark-ink)}
 .band-accent{background:var(--accent);color:var(--accent-ink)}
