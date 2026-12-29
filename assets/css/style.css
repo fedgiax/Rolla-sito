@@ -5,10 +5,11 @@
 @font-face{font-family:"Instrument Sans";font-weight:600;font-display:swap;src:url(../fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
 
 :root{
-  color-scheme:light dark;
+  color-scheme:light;
   --bg:light-dark(#ffffff,#120d0b);
   --ink:light-dark(#141210,#f3efec);
   --muted:light-dark(#57514c,#b9b0aa);
+  --page:#dfe0e1;
   --soft:light-dark(#f3f1ef,#1d1715);
   --line:light-dark(#dedad6,#3a312d);
   --accent:#f4711f;
@@ -23,7 +24,7 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:92px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+body{margin:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%) fixed,repeating-linear-gradient(90deg,#d3d4d6 0,#e9eaeb 7px,#f2f3f3 9px,#d9dadc 14px,#cfd0d2 18px) var(--page);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
 img,svg{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--accent-text)}
@@ -42,7 +43,7 @@ strong{font-weight:600}
 .skip:focus{left:8px}
 
 /* header */
-.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,#e6e7e8 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .head-row{display:flex;align-items:center;gap:20px;min-height:76px}
 .logo{display:block;line-height:0}
 .logo img{height:56px;width:auto}
@@ -82,7 +83,7 @@ strong{font-weight:600}
 
 /* bands */
 .band{padding:clamp(48px,7vw,96px) 0}
-.band-soft{background:var(--soft)}
+.band-soft{background:rgba(40,45,50,.07)}
 .band-ink{background:var(--dark);color:var(--dark-ink)}
 .band-ink a:not(.btn){color:var(--dark-ink)}
 .band-accent{background:var(--accent);color:var(--accent-ink)}
@@ -112,6 +113,8 @@ strong{font-weight:600}
 .g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .card{background:var(--bg);border:1px solid var(--line);padding:24px}
 .band-soft .card{border-color:transparent}
+.card{border-color:transparent;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.page-head .aside,.lead{text-shadow:none}
 .card p:last-child,.card ul:last-child{margin-bottom:0}
 .card .more{font-weight:600;text-decoration:none;color:var(--accent-text)}
 .card-link{text-decoration:none;display:flex;flex-direction:column;transition:border-color .15s}
