@@ -24,7 +24,7 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:92px;-webkit-text-size-adjust:100%}
-body{margin:0;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%) fixed,repeating-linear-gradient(90deg,#d3d4d6 0,#e9eaeb 7px,#f2f3f3 9px,#d9dadc 14px,#cfd0d2 18px) var(--page);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+body{margin:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.08)) fixed,repeating-linear-gradient(90deg,#6f7275 0,#8d9093 2px,#c9cbcd 5px,#f4f5f5 6.5px,#b9bcbe 8px,#8a8d90 10.5px,#5f6265 13px) #9a9da0;color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
 img,svg{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--accent-text)}
@@ -83,7 +83,7 @@ strong{font-weight:600}
 
 /* bands */
 .band{padding:clamp(48px,7vw,96px) 0}
-.band-soft{background:rgba(40,45,50,.07)}
+.band-soft{background:transparent}
 .band-ink{background:var(--dark);color:var(--dark-ink)}
 .band-ink a:not(.btn){color:var(--dark-ink)}
 .band-accent{background:var(--accent);color:var(--accent-ink)}
@@ -257,3 +257,13 @@ textarea{min-height:140px;resize:vertical}
 .small{font-size:14px;opacity:.8}
 .foot-social{margin:16px 0 0}
 .foot-social a{display:inline-flex;align-items:center;gap:8px}
+
+/* prova lamiera grecata: contenuti su pannelli pieni sopra la trama */
+.band:not(.band-ink):not(.band-accent)>.wrap,.page-head>.wrap,main>.hero,.crumbs{background:rgba(242,243,244,.97);box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.band:not(.band-ink):not(.band-accent)>.wrap,.page-head>.wrap,main>.hero{padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,48px)}
+.band-soft>.wrap{background:rgba(232,233,235,.97)!important}
+.band:not(.band-ink):not(.band-accent){padding:clamp(20px,3vw,36px) 0}
+.crumbs{margin-top:16px;padding-bottom:14px}.page-head{padding-top:0}
+.photo-band{padding-top:0}
+main>.hero{margin-top:clamp(16px,3vw,32px)}
+.site-header{background:#ececed}
