@@ -6,12 +6,12 @@
 
 :root{
   color-scheme:dark;
-  --bg:light-dark(#ffffff,#3a3d40);
+  --bg:light-dark(#ffffff,#2f3235);
   --ink:light-dark(#141210,#f2f2f1);
   --muted:light-dark(#57514c,#c4c6c8);
-  --page:light-dark(#e9e9e8,#2e3134);
-  --soft:light-dark(#dcdcdb,#26292b);
-  --line:light-dark(#dedad6,#4b4f53);
+  --page:light-dark(#e9e9e8,#222426);
+  --soft:light-dark(#dcdcdb,#1a1c1e);
+  --line:light-dark(#dedad6,#3e4246);
   --accent:#f4711f;
   --accent-ink:#141210;
   --accent-text:light-dark(#b34804,#ff9a55);
