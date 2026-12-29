@@ -9,7 +9,8 @@
   --bg:light-dark(#ffffff,#120d0b);
   --ink:light-dark(#141210,#f3efec);
   --muted:light-dark(#57514c,#b9b0aa);
-  --soft:light-dark(#f3f1ef,#1d1715);
+  --page:light-dark(#e9e9e8,#120d0b);
+  --soft:light-dark(#dcdcdb,#1d1715);
   --line:light-dark(#dedad6,#3a312d);
   --accent:#f4711f;
   --accent-ink:#141210;
@@ -23,7 +24,7 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:92px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 var(--body);overflow-x:clip}
 img,svg{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{color:var(--accent-text)}
@@ -42,7 +43,7 @@ strong{font-weight:600}
 .skip:focus{left:8px}
 
 /* header */
-.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--page) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .head-row{display:flex;align-items:center;gap:20px;min-height:76px}
 .logo{display:block;line-height:0}
 .logo img{height:56px;width:auto}
@@ -59,7 +60,7 @@ strong{font-weight:600}
 .menu-btn{display:none;margin-left:auto;font:600 16px var(--body);background:none;border:2px solid var(--ink);color:var(--ink);padding:8px 14px;min-height:44px;cursor:pointer}
 @media(max-width:1060px){
   .menu-btn{display:block}
-  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:12px clamp(16px,4vw,40px) 20px;gap:10px}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--page);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:12px clamp(16px,4vw,40px) 20px;gap:10px}
   .menu.open{display:flex}
   .nav{flex-direction:column}
   .nav a{padding:12px 0;font-size:18px;border-bottom:1px solid var(--line)}
@@ -112,6 +113,7 @@ strong{font-weight:600}
 .g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .card{background:var(--bg);border:1px solid var(--line);padding:24px}
 .band-soft .card{border-color:transparent}
+.card{border-color:transparent}
 .card p:last-child,.card ul:last-child{margin-bottom:0}
 .card .more{font-weight:600;text-decoration:none;color:var(--accent-text)}
 .card-link{text-decoration:none;display:flex;flex-direction:column;transition:border-color .15s}
