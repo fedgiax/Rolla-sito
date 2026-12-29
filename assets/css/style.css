@@ -5,13 +5,13 @@
 @font-face{font-family:"Instrument Sans";font-weight:600;font-display:swap;src:url(../fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
 
 :root{
-  color-scheme:light dark;
-  --bg:light-dark(#ffffff,#120d0b);
-  --ink:light-dark(#141210,#f3efec);
-  --muted:light-dark(#57514c,#b9b0aa);
-  --page:light-dark(#e9e9e8,#120d0b);
-  --soft:light-dark(#dcdcdb,#1d1715);
-  --line:light-dark(#dedad6,#3a312d);
+  color-scheme:dark;
+  --bg:light-dark(#ffffff,#3a3d40);
+  --ink:light-dark(#141210,#f2f2f1);
+  --muted:light-dark(#57514c,#c4c6c8);
+  --page:light-dark(#e9e9e8,#2e3134);
+  --soft:light-dark(#dcdcdb,#26292b);
+  --line:light-dark(#dedad6,#4b4f53);
   --accent:#f4711f;
   --accent-ink:#141210;
   --accent-text:light-dark(#b34804,#ff9a55);
@@ -48,6 +48,7 @@ strong{font-weight:600}
 .logo{display:block;line-height:0}
 .logo img{height:56px;width:auto}
 .logo .neg{display:none}
+.site-header .logo .pos{display:none}.site-header .logo .neg{display:block}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .site-header .logo .pos{display:none}:root:not([data-theme=light]) .site-header .logo .neg{display:block}}
 :root[data-theme=dark] .site-header .logo .pos{display:none}:root[data-theme=dark] .site-header .logo .neg{display:block}
 .site-footer .logo img{height:64px}
