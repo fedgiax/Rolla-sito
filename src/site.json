@@ -92,6 +92,11 @@
       "en": "contact",
       "de": "kontakt"
     },
+    "funding": {
+      "it": "finanziamenti-agevolati",
+      "en": "subsidised-funding",
+      "de": "foerdermittel"
+    },
     "privacy": {
       "it": "privacy",
       "en": "privacy",
@@ -128,7 +133,8 @@
         "guide": "Come scegliere un fornitore",
         "company": "Azienda",
         "contact": "Contatti",
-        "privacy": "Privacy e cookie"
+        "privacy": "Privacy e cookie",
+        "funding": "Finanziamenti agevolati"
       },
       "cta": "Invia un disegno",
       "menu": "Menu",
@@ -175,7 +181,8 @@
         "guide": "Choosing a supplier",
         "company": "Company",
         "contact": "Contact",
-        "privacy": "Privacy and cookies"
+        "privacy": "Privacy and cookies",
+        "funding": "Subsidised funding"
       },
       "cta": "Send a drawing",
       "menu": "Menu",
@@ -222,7 +229,8 @@
         "guide": "Blechlieferanten auswählen",
         "company": "Unternehmen",
         "contact": "Kontakt",
-        "privacy": "Datenschutz und Cookies"
+        "privacy": "Datenschutz und Cookies",
+        "funding": "Fördermittel"
       },
       "cta": "Zeichnung senden",
       "menu": "Menü",
@@ -270,7 +278,9 @@
     "/it/news/": "it:home",
     "/it/info-download/": "it:company",
     "/it/contatti/": "it:contact",
-    "/privacy-policy/": "it:privacy"
+    "/privacy-policy/": "it:privacy",
+    "/it/fse-regione-veneto/": "it:funding",
+    "/fse-regione-veneto/": "it:funding"
   },
   "company_profile": "docs/rolla-company-profile-2026.pdf",
   "social": {

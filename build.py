@@ -324,7 +324,7 @@ def page_html(lang, key, meta, body, pages_meta):
     </div>
   </div>
   <div class="wrap foot-legal"><span>© {date.today().year} {C['legal_name']} · {ui['vat_label']} {C['vat']} · {ui['rights']}</span>
-  <span><a href="{L('privacy')}">{ui['nav']['privacy']}</a> · {f'<a href="#" data-consent-open>{ui["cookie_prefs"]}</a> · ' if GTM else ''}<a href="{L('company')}">{ui['nav']['company']}</a> · <a href="{L('contact')}">{ui['nav']['contact']}</a></span></div>
+  <span><a href="{L('privacy')}">{ui['nav']['privacy']}</a> · {f'<a href="#" data-consent-open>{ui["cookie_prefs"]}</a> · ' if GTM else ''}<a href="{L('company')}">{ui['nav']['company']}</a> · <a href="{L('funding')}">{ui['nav']['funding']}</a> · <a href="{L('contact')}">{ui['nav']['contact']}</a></span></div>
 </footer>
 {consent_banner(ui, L('privacy'))}
 <script src="{A('js/main.js')}" defer></script>
